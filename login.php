@@ -22,12 +22,12 @@ if(isset($_POST['submit'])){
 
       if($row['user_type'] == 'admin'){
 
-         $_SESSION['admin_id'] = $row['id'];
+         $_SESSION['admin_id'] ?? null = $row['id'];
          header('location:home.php');
 
       }elseif($row['user_type'] == 'user'){
 
-         $_SESSION['user_id'] = $row['id'];
+         $_SESSION['user_id'] ?? null = $row['id'];
          header('location:home.php');
 
       }else{
