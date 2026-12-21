@@ -23,7 +23,7 @@ if(isset($_POST['submit'])){
       if($pass != $cpass){
          $message[] = 'confirm password not matched!';
       }else{
-         $insert = $conn->prepare("INSERT INTO `users`(name, email, password, authpass) VALUES(?,?,?,NULL)");
+         $insert = $conn->prepare("INSERT INTO `users`(name, email, password) VALUES(?,?,?)");
          $insert->execute([$name, $email, $pass]);
 
          if($insert){
