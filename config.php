@@ -8,6 +8,12 @@ $password = getenv('DB_PASSWORD') ?: '';
 
 $db_name = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
 
-$conn = new PDO($db_name, $username, $password);
+$options = [];
+if ($host !== 'localhost') {
+    $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+}
+
+$conn = new PDO($db_name, $username, $password, $options);
 
 ?>
