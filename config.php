@@ -1,8 +1,12 @@
 <?php
 
-$db_name = "mysql:host=localhost;dbname=shopdb";
-$username = "root";
-$password = "";
+$host = getenv('DB_HOST') ?: 'localhost';
+$port = getenv('DB_PORT') ?: '3306';
+$dbname = getenv('DB_NAME') ?: 'shopdb';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: '';
+
+$db_name = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
 
 $conn = new PDO($db_name, $username, $password);
 
