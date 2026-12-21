@@ -25,13 +25,11 @@ if(isset($_POST['submit'])){
          $_SESSION['admin_id'] = $row['id'];
          header('location:home.php');
 
-      }elseif($row['user_type'] == 'user'){
+      }else{
 
          $_SESSION['user_id'] = $row['id'];
          header('location:home.php');
 
-      }else{
-         $message[] = 'no user found!';
       }
 
    }else{
